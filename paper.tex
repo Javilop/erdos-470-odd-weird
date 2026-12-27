@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{1E3651}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A prime-factor bound for odd weird numbers},
+ pdfauthor={Javi Lopez},pdfsubject={Erdos problem 470(i)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Odd weird numbers}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 470(i)}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{E_{\rho}}
+\newcommand{\Gm}{J(\rho)}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\om}{\operatorname{\Omega}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy} A prime-factor bound for odd weird numbers\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 27 December 2026\\[2pt]
+{\small Mathematical development and drafting by Astra (OpenAI Codex)}
+\end{center}
+
+\begin{abstract}
+Let $y$ be the least prime divisor of a weird number $n$. For sufficiently
+large $y$, if $n$ is squarefree then it has more than $y^{2.006}$ distinct
+prime divisors. The same bound holds unless many primes in $(y^{7/4},y^2]$
+occur to positive even exponents. The proof combines a central interval of
+divisor sums with a weighted count of prime pairs $p\mid q+1$ that tolerates
+missing primes. No bound on the largest prime divisor is needed.
+\end{abstract}
+
+\section{Results}
+
+Write $\sigma(n)$ for the sum of all positive divisors and $s(n)=\sigma(n)-n$.
+A number is \emph{pseudoperfect} if some set of distinct proper divisors
+sums to it. It is \emph{weird} if $\sigma(n)>2n$ and it is not pseudoperfect.
+Allowing equality here gives the same class, since all the proper divisors
+of a perfect number sum to that number. The existence of an odd weird number
+is Erd\H{o}s problem 470(i). Our result excludes a family of candidates.
+It leaves existence and the infinitude question in part (ii) open.
+
+For $n>1$ put $y=P^-(n)$, $k=\omega(n)$, counting distinct primes, and
+\[
+ M=\prod_{\substack{p\mid n\\p\le y^2}} p^{v_p(n)},\qquad
+ G=\gcd(M,\sigma(M)),\qquad
+ \E(n)=\sum_{\substack{y^\rho<q\le y^2,\ q\mid n\\2\mid v_q(n)}}\frac1q .
+\]
+Letters $p,q,\ell$ denote primes throughout. In particular only
+\emph{positive} even exponents contribute to $\E(n)$.
+
+\begin{theorem}\label{main}
+Let $n$ be weird, with $y$ sufficiently large.
+\begin{enumerate}
+\item If $k\le y^{2.07}$ then $\om(G)\le3$, counting factors with multiplicity.
+\item For fixed $2\le\theta\le2.07$ and $7/4\le\rho<2$, if $k\le y^\theta$ then
+\begin{equation}\label{budget}
+ \E(n)\ge \Gm-12\log(\theta/2)-o(1),\qquad
+ \Gm=\frac{43}{100}\log\frac2\rho-\log\frac{\rho^2}{4(\rho-1)} .
+\end{equation}
+The error tends to zero as $y\to\infty$, independently of the exponents and the largest factor of $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{numbers}
+Under the same assumptions, each row gives a necessary condition.
+\[
+\begin{array}{ccc}
+\toprule
+ \text{If} & \text{then} & \text{and the number of primes in that sum exceeds}\\
+\midrule
+ k\le y^{2.006} & E_{7/4}(n)>1/2000 & y^{7/4}\\
+ k\le y^{2.005} & E_{9/5}(n)>1/500 & y^{9/5}\\
+\bottomrule
+\end{array}
+\]
+In particular, $k>y^{2.006}$ whenever every prime divisor has odd exponent.
+\end{corollary}
+\newpage
+
+\section{The scale of the bound}
+
+Abundance alone permits $k=y^{2+o(1)}$. Start at a large prime $y$ and
+multiply successive primes through the first product with abundancy
+$\sigma(n)/n>2$. For fixed $t>1$,
+\begin{equation}\label{mertens}
+ \sum_{y\le p\le y^t}\frac1p=\log t+o(1),\qquad
+ \prod_{y\le p\le y^t}(1+1/p)=t+o(1).
+\end{equation}
+Here and below we use the prime number theorem and Mertens' estimates,
+for example \cite[pp.~68--69, (2.29)--(2.31) and Theorem~1]{RS}.
+The second estimate follows from the first since $\sum_{p\ge y}1/p^2=O(1/y)$.
+Comparing $t=2\pm\varepsilon$ puts the last prime, and hence $k$, at
+$y^{2+o(1)}$. Benkoski and Erd\H{o}s \cite[Theorem~3]{BE} already give
+pseudoperfectness for these products for large $y$.
+
+\paragraph{An omitted interval.}
+Now skip \emph{all} primes in $[y^{5/4},y^{401/320}]$ before taking the first
+abundant product. For fixed $t>401/320$ the product in \eqref{mertens}
+over the remaining primes is $400t/401+o(1)$. The crossing is therefore at
+$y^{2.005+o(1)}$ and $k=y^{2.005+o(1)}$, so Corollary~\ref{numbers} gives
+pseudoperfectness. The omitted interval contains unboundedly many primes.
+The preceding product is deficient. For an odd squarefree number
+with at least two prime factors, $4$ divides $\sigma(n)$ but not $2n$.
+Deleting the largest prime retains the highest abundancy among proper
+divisors. Hence the examples are primitive abundant, meaning that all
+proper divisors are deficient. If $r$ is the last prime then the
+abundancy is at most $2(1+1/r)$, so it tends to $2$.
+
+\paragraph{Comparison.}
+Benkoski and Erd\H{o}s \cite[pp.~620--621]{BE} use a central interval of
+divisor sums and a common factor arising from shifted primes for the
+consecutive prime product and discuss a variant. Their Theorem~4 gives a count tending to infinity
+in the full square window. To allow arbitrary omissions, we will need
+a lower bound after weighting the relevant pairs and controlling the
+cost of each missing prime. Larsen \cite[Theorem~1]{Larsen} gives
+pseudoperfectness for numbers with sufficiently large least prime
+depending on a fixed positive margin above abundancy $2$. Our hypotheses
+impose no such margin. For background on bounds from nondeficiency see
+Zelinsky \cite[pp.~1--3]{Zel}.
+
+\paragraph{Missing primes.}
+For the rest of the proof suppose $n$ is abundant and $k\le y^\theta$,
+$2\le\theta\le2.07$. Put $Y=y^\theta$. The reciprocal mass of prime
+divisors above $Y$ is $o(1)$ by Mertens' estimate up to $Y\log Y$
+and the bound $k/(Y\log Y)$ thereafter. Since
+$\sigma(n)/n\le\prod_{p\mid n}(1-1/p)^{-1}$, taking logarithms gives
+\begin{equation}\label{holes}
+ H:=\sum_{\substack{y\le p\le y^2\\p\nmid n}}\frac1p
+ \ \le\ \log(\theta/2)+o(1).
+\end{equation}
+Indeed, $\log 2\le\sum_{p\mid n}1/p+O(1/y)\le\log\theta-H+o(1)$.
+In particular $H\le \log(1.035)+o(1)$. We next show that these omissions
+leave enough divisors to cover a central interval. This is the additive
+part of the argument.
+\newpage
+\section{A central interval from two blocks}\label{seed}
+
+For positive integer weights of total $S$, write $\mathcal I(T,R)$ for
+the following two properties of their subset sums. They include every
+integer of $[T,S-T]$, and consecutive attainable sums, including the
+endpoints $0,S$, are at distance at most $R$. We take $2T\le S$.
+Adding a weight $v\le S-2T+1$ preserves both properties. Indeed, the
+two central intervals meet or are adjacent. A gap larger than $R$ in the
+union would already be such a gap in one of the two copies, since their
+spans overlap or are adjacent and their endpoints are attained. Any family of
+weights at most $R$ has gap at most $R$, as seen by taking successive
+partial sums.
+
+\begin{lemma}\label{seedlemma}
+Some divisor $m$ of $M$ consisting of full prime powers exceeds every
+fixed power of $y$ as $y\to\infty$ and satisfies $s(m)/m\gg1/\log y$.
+Its proper divisors have $\mathcal I(T,R)$ with
+$T\ll y^{2.08}$ and $R\le2y^{1.04}$.
+\end{lemma}
+\begin{proof}
+Choose dyadic blocks $[x,2x)\subset[y,y^{1.04}]$ and
+$[z,2z)\subset[y^{1.15},y^{1.20}]$ containing respectively
+$\gg x/\log x$ and $\gg z/\log z$ prime divisors of $M$.
+This is possible since $\log(1.04)$ and $\log(1.20/1.15)$ both
+exceed $\log(1.035)$. By \eqref{holes} each range retains positive
+reciprocal mass bounded away from zero. Discarding the last incomplete
+block costs $o(1)$ and there are $O(\log y)$ blocks. Let $m$ contain
+the full powers of just these selected primes. The first block already
+gives the claimed growth and $s(m)/m\ge\sum_{p\mid m}1/p\gg1/\log y$.
+
+In the first block set $t=\lfloor x/\log^3 x\rfloor$. Pair consecutive
+selected primes disjointly. Their gaps sum to at most $x$, so at least
+half the pairs have gap $O(\log x)$. At least $t$ pairs have one common
+gap $h\ll\log x$. Choosing one member of each of these $t$ pairs realizes
+a progression of step $h$ and span $th$. More precisely, start with the
+sum of the smaller members and switch any $j$ pairs to the larger member
+to increase that sum by $jh$, for $0\le j\le t$.
+
+Partition the unused primes by residue modulo $h$ and by intervals of
+length $th$. These $O(h\lceil x/(th)\rceil)=O(\log^3 x)$ boxes give a
+group of size $b\gg x/\log^5 x$ in a single box. Pair its extremes
+inwards. For the first $\lfloor b/4\rfloor$ pairs the differences are
+at least $b/2$, are multiples of $h$ and are at most $th$. Choosing
+one member per new pair extends the progression by that difference.
+Indeed, the two translates have the same residue and their spans overlap.
+A span of at least $4hx$ thus takes $O(h\log^5 x)=o(b)$ new pairs.
+
+Let $A,C$ be the resulting endpoints. All paired weights total $A+C$.
+Take $h-1$ further unused primes of total $W\le2(h-1)x$. Their subset
+sums cover all residues modulo $h$, since translation by a unit cannot
+fix a proper nonempty set of residues, and every prime here exceeds $h$.
+For $r\in[A+W,C]$ choose a subset sum $w\le W$ congruent to $r-A$
+modulo $h$. Then $r-w$ belongs to the progression. Thus $[A+W,C]$ is covered.
+This is a central interval with $T=A+W\ll x^2/\log^3 x$, span at least
+$2hx$, and gap bound $R=2x$ for the whole family.
+
+Add the remaining first-block primes. The span becomes $\gg x^2/\log x>2z$.
+Add the second-block primes, giving span $\gg z^2/\log z>4x^2$. Add the
+products of distinct pairs from the first block, giving span
+$\gg x^4/\log^2 x>4z^2$. These comparisons use $2>1.20$,
+$2(1.15)>2(1.04)$ and $4>2(1.20)$.
+\newpage
+
+Insert all remaining proper divisors of $m$ in increasing order, including
+$1$. Every product of two prime factors with multiplicity fits. For any
+current divisor $v$ with at least three factors, we show that smaller
+divisors already inserted have total $\gg v y^{0.2}$.
+\begin{itemize}
+\item If $v$ uses at least $y^{0.9}$ distinct primes, fix a prime $p$ of $m$
+for which $v_p(v)<v_p(m)$.
+Remove two distinct prime factors of $v$ other than $p$ and insert $p$
+once. The $\gg y^{1.8}$ resulting divisors are distinct and their ratios
+to $v$ are between $y^{-1.4}$ and $y^{-0.8}$.
+\item Otherwise remove three fixed prime occurrences from $v$ and insert
+two different second-block primes absent from $v$. There are
+$\gg z^2/\log^2 z$ distinct choices, with ratios between $y^{-1.3}$
+and $y^{-0.6}$. The lower bound uses $2(1.15)-3(1.20)=-1.3$.
+\end{itemize}
+All these divisors precede $v$. Their total relative to $v$ is at least
+of order $y^{1.8-1.4}$ or $y^{2(1.15)-1.3}/\log^2 y$, respectively. The running total $S$ already satisfies
+$S\ge4T$, and $S\gg v y^{0.2}$ ensures $v\le S-2T+1$. This completes
+the construction.
+\end{proof}
+
+\section{Adding powers and controlling the first failure}
+
+Starting at $m$, adjoin the remaining full prime powers $p^a$ of $n$
+in increasing order of base. Write $u$ for the current product. The
+following argument adapts the layer construction of pilum
+\cite[Proof, lines 42--61]{Plasma}, keeping a separate bound $R$ on
+the gaps. The interval and gap properties persist if
+\begin{equation}\label{step}
+                      pR\le s(u)-2T+1 .
+\end{equation}
+Indeed, for the proper divisors $F$ of $u$ put
+$F_j=F\cup pF\cup\cdots\cup p^jF$. Inductively, $F_j=F\cup pF_{j-1}$
+is a disjoint union. Translate the central interval of $F$ by $p$ times
+each attainable sum for $F_{j-1}$. By \eqref{step} these intervals meet
+or are adjacent. The first starts at $T$ and the last ends at the total
+of $F_j$ minus $T$. The translates of the entire sumset of $F$ have
+the same overlapping or adjacent spans and keep gap bound $R$.
+Finally add $u,pu,\ldots,p^{a-1}u$. Even the largest fits since
+$p^as(u)-2T\ge p^{a-1}u$ for large $y$, by $s(u)/u\ge s(m)/m$,
+$p\ge y$ and the growth of $m$. Coprimality gives distinct layers.
+
+This reaches $M$, since until then $p\le y^2$. After that $G$ divides
+both $u$ and $\sigma(u)$ by multiplicativity. Suppose $G\ge y^4$.
+A nondeficient $u$ now gives pseudoperfectness. Its excess
+$s(u)-u$ is zero or lies in $[T,s(u)-T]$, since $G>T$ and $u>T$.
+Take the complement of a subset giving that excess and then scale the
+resulting proper divisors by $n/u$.
+
+If \eqref{step} first fails at a deficient $u$, then $p\gg u/(R\log y)$.
+All remaining primes are at least $p$ and $k/p=o(1)$. Abundance of $n$
+implies
+\[
+ 0<2u-\sigma(u)<\sigma(u)\big((1-1/p)^{-k}-1\big)
+       \ll uk/p\ll kR\log y=o(y^4).
+\]
+Here $2.07+1.04<4$. This contradicts divisibility by $G$. With no failure
+we reach $n$ itself. Thus a weird $n$ has $G<y^4$, proving part 1.
+
+\newpage
+\section{Counting shifted primes after two truncations}
+
+\begin{lemma}\label{primepairs}
+Write $\lambda=199/200$ and $t=\log X/\log y$.
+Uniformly for $7/4\le t\le2$, the number $N_y(X)$ of primes $q\le X$
+with $p\mid q+1$ for some $y<p\le X^\lambda$ satisfies
+\begin{equation}\label{pairs}
+ N_y(X)\ge\left(\frac{43}{100}-2\log\frac{t}{2(t-1)}+o(1)\right)
+                   \frac{X}{\log X}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Goldfeld \cite[Theorem~1, p.~23]{Goldfeld} with shift $+1$ gives
+\[
+ \sum_{q\le X}\ \sum_{\substack{\sqrt X<p\le X\\p\mid q+1}}\log p
+ =X/2+O(X\log\log X/\log X).
+\]
+There is at most one such $p$ for each $q$, since for $q>2$ two such
+factors would give $q+1>2X$ by parity. To remove $\sqrt X<p\le y$,
+apply Brun--Titchmarsh \cite[Theorem~2, p.~121]{MV} to $q\equiv-1\bmod p$
+in $(1,1+X]$. The removed weight is at most
+\[
+ 2X\sum_{\sqrt X<p\le y}\frac{\log p}{(p-1)\log(X/p)}
+ =2X\left(\int_{1/2}^{1/t}\frac{\dd u}{1-u}+o(1)\right)
+ =2X\left(\log\frac{t}{2(t-1)}+o(1)\right).
+\]
+Partial summation uses $\sum_{p\le v}(\log p)/(p-1)=\log v+O(1)$
+from \cite[(2.31)]{RS} by a bounded correction. Uniformity follows from $1/t\le4/7$.
+
+For $p>X^\lambda$ write $q=hp-1$. Then $h$ is even and
+$h\le U=2X^{1-\lambda}$. Fix $h$ and put $N=\lfloor(X+1)/h\rfloor$,
+$D=\lfloor\sqrt N/\log N\rfloor$. Both primes exceed $D$. Thus
+$p\le N$ avoids $w_\ell$ classes modulo each $\ell\le D$, namely $0$
+and also $h^{-1}$ when $\ell\nmid h$. In particular $w_2=1$.
+By \cite[Corollary~1, p.~120, (1.8)]{MV}, weakening $N+3dD/2$ to
+$N+2D^2$, the count is at most $(N+2D^2)/L$, where
+\[
+ L=\sum_{d\le D}\mu^2(d)\prod_{\ell\mid d}\frac{w_\ell}{\ell-w_\ell}
+ \ \ge\sum_{\substack{ab\le D\\(b,h)=1}}\frac1{ab}
+ \ \ge\frac{\varphi(h)}{2h}\log^2 D.
+\]
+To see the first bound, group by $d=\rad(ab)$ and drop the size constraint
+within each group. The resulting local factor is $1/(\ell-1)$ for
+$\ell\mid h$ and $(1-1/\ell)^{-2}-1\le2/(\ell-2)$ otherwise.
+Removing $(b,h)=1$ multiplies the sum by at most $h/\varphi(h)$, by
+factoring out the part of $b$ supported on primes dividing $h$.
+The unrestricted sum dominates $\int_1^D\log(D/v)\dd v/v$.
+
+Since $\log N\ge\lambda\log X-O(1)$, the count at fixed $h$ is at most
+$(8+o(1))X/(\varphi(h)\lambda^2\log^2 X)$ uniformly. Moreover
+\[
+ \sum_{\substack{h\le U\\2\mid h}}\frac1{\varphi(h)}
+ \le (1+\log U)\prod_{\ell>2}\left(1+\frac1{\ell(\ell-1)}\right)
+ \le \e^{1/2}(1+\log U).
+\]
+Indeed expand $h/\varphi(h)=\sum_{d\mid h}\mu^2(d)/\varphi(d)$, pair
+odd $d$ with $2d$ and sum $1/h$ over multiples of $2d$. Then use
+$\sum_{j\ge3}1/(j(j-1))=1/2$. Weighting by at most $\log X$, the tail is
+$\le(8\e^{1/2}(1-\lambda)/\lambda^2+o(1))X<0.07X$. Subtracting both
+ranges and dividing by $\log X$ gives \eqref{pairs}.
+\end{proof}
+\newpage
+\section{The cost of omissions and even exponents}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 2]
+Take $n$ weird with $k\le y^\theta$. Recall from part 1 that $\om(G)\le3$.
+For $7/4\le\rho<2$, integrate \eqref{pairs} with respect to $\dd X/X^2$
+from $y^\rho$ to $y^2$. The substitution $X=y^t$ and
+$2\log(t/(2(t-1)))\le(2-t)/(t-1)$ give
+\begin{align*}
+ I&:=\int_{y^\rho}^{y^2}N_y(X)\frac{\dd X}{X^2}\\
+ &\ge\int_{\rho}^{2}\left(\frac{43}{100}-\frac{2-t}{t-1}\right)
+                 \frac{\dd t}{t}+o(1)
+ =\Gm+o(1).
+\end{align*}
+
+For an upper bound, count each prime $q$ by the measure of the $X$
+for which it occurs. There is no multiplicity, by uniqueness in
+Lemma~\ref{primepairs}. The total from $q\le y^\rho$ is at most
+$\pi(y^\rho)/y^\rho=o(1)$. For every larger $q$ the measure is at most
+$\int_q^\infty\dd X/X^2=1/q$. We separate three cases.
+\begin{enumerate}
+\item Missing $q$ contribute at most $H$, as $y^\rho<q\le y^2$.
+\item Those present with even exponent contribute at most $\E(n)$.
+\item If $a=v_q(n)$ is odd, then $q+1\mid\sigma(q^a)\mid\sigma(M)$.
+Thus $p\mid q+1$ forces $p$ to be missing from $M$ or to divide $G$.
+Here $y<p\le X^\lambda<y^2$.
+\end{enumerate}
+In the third case we charge to $p$. For a fixed $p$, the interval of
+possible $X$ is contained in $[p^{1/\lambda},p^2]$. Applying
+Brun--Titchmarsh as above bounds its contribution by
+\[
+ \int_{p^{1/\lambda}}^{p^2}\frac{2\dd X}{(p-1)X\log(X/p)}
+   =\frac{2\log 199}{p-1}<\frac{11}{p}
+\]
+for large $y$. This follows by integrating in $\log(X/p)$, which runs
+from $(\log p)/199$ to $\log p$. Thus
+\[
+ I\le H+\E(n)+11\left(H+\sum_{p\mid G}\frac1p\right)+o(1)
+   \le \E(n)+12\log(\theta/2)+o(1)
+\]
+by \eqref{holes} and $\sum_{p\mid G}1/p\le3/y$. Comparison with the lower
+bound proves \eqref{budget}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{numbers}]
+Set $x=2/\rho-1$ and $z=\rho^2/(4(\rho-1))-1$. Using
+$\Gm>\frac{43}{100}(x-x^2/2+x^3/3-x^4/4)-z$ gives
+\[
+ J(7/4)>\frac{8783}{240100}>0.0365,\qquad
+ J(9/5)>\frac{8609}{262440}>0.032.
+\]
+Use $12\log(\theta/2)<6(\theta-2)$ at the two stated values of $\theta$.
+Finally, at most $Y=y^\rho$ primes above $Y$ have reciprocal sum $o(1)$,
+by the same split at $Y\log Y$ as in Section~2. This would contradict
+either positive bound.
+\end{proof}
+
+\newpage
+\paragraph{Counting prime bases more generally.}
+Under the hypotheses of Theorem~\ref{main}, part 2, put
+$B=J(\rho)-12\log(\theta/2)$. If $B>0$, then for each fixed
+$\rho\le u<\rho\e^B$ the number of primes in $\E(n)$ exceeds $y^u$
+for large $y$. Otherwise split at $y^u\log(y^u)$ as before. Mertens'
+estimate would give $\E(n)\le\log(u/\rho)+o(1)<B+o(1)$, with a fixed
+gap between the constants.
+
+\section*{Scope and attribution}
+
+The conclusion concerns the first question, whether there exists an odd
+weird number. It gives necessary conditions for candidates with large
+least prime divisor. The proof gives no explicit starting value of $y$.
+Candidates with bounded least prime divisor, many prime factors or many
+large prime bases of positive even exponent can remain. The argument
+does not estimate the number of primitive weird numbers.
+
+The central interval and shifted-prime method for consecutive primes
+comes from Benkoski and Erd\H{o}s \cite{BE}. The lifting by prime powers
+in Section~4 follows the fixed-divisor construction of pilum
+\cite{Plasma}, including the use of gaps between attainable sums.
+Here the initial divisor is built from two variable blocks. At a first
+failure the excess or deficit can be controlled through $G$, so no
+upper bound on later primes is imposed. Sections~5 and 6 quantify how
+many shifted-prime incidences survive the permitted omissions.
+The abstract of Yi Yu's \href{https://doi.org/10.5281/zenodo.24701743}{prime-power block criterion}
+concerns multiples of $1155$. A separate \href{https://doi.org/10.5281/zenodo.18518571}{abstract by ziko}
+claims nonexistence of odd weird numbers. The full text of that claim
+was unavailable for comparison. Neither abstract is used in the proof.
+
+Javi Lopez coordinated this investigation. Astra (OpenAI Codex)
+developed the argument and drafted the text. Another Codex agent
+reviewed an earlier version, checked the source conventions and
+suggested localizing the even-exponent sum. The accompanying Python
+checks illustrate finite steps and verify numerical margins. The proof
+is analytic and does not rely on a finite search. No priority claim
+or independent human verification is implied.
+
+\begin{thebibliography}{9}
+\bibitem{BE}
+S.~J. Benkoski and P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1974-24.pdf}{On weird and pseudoperfect numbers},
+\emph{Math. Comp.} \textbf{28} (1974), 617--623.
+See Theorems~3 and 4 and Lemmas~1 and 2, pp.~620--621.
+
+\bibitem{Goldfeld}
+M. Goldfeld,
+\href{https://www.math.columbia.edu/~goldfeld/PrimeShifts.pdf}{On the number of primes $p$ for which $p+a$ has a large prime factor},
+\emph{Mathematika} \textbf{16} (1969), 23--27.
+See Theorem~1, p.~23.
+
+\bibitem{Larsen}
+D. Larsen,
+\href{https://github.com/Larsen-Daniel/Erdos-318/blob/39139e2b16b65b478da842365196fa3cc68539dd/318.pdf}{Sufficiently abundant numbers are pseudoperfect},
+preprint, Theorem~1, p.~1. Git revision \texttt{39139e2}.
+
+\bibitem{MV}
+H.~L. Montgomery and R.~C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf}{The large sieve},
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+See Corollary~1, (1.8), p.~120, and Theorem~2, (1.10), p.~121.
+
+\bibitem{Plasma}
+pilum,
+\href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_470/_index.md\#L42-L61}{A sufficient condition for odd abundant numbers to be semiperfect},
+Plasma research note with OpenAI Codex, 1 December 2026, proof, lines 42--61.
+Git revision \texttt{14395a4}.
+
+\bibitem{RS}
+J.~B. Rosser and L. Schoenfeld,
+\href{https://doi.org/10.1215/ijm/1255631807}{Approximate formulas for some functions of prime numbers},
+\emph{Illinois J. Math.} \textbf{6} (1962), 64--94.
+See (2.29)--(2.31) and Theorem~1, pp.~68--69.
+
+\bibitem{Zel}
+J. Zelinsky,
+\href{https://math.colgate.edu/~integers/x13/x13.pdf}{On the small prime factors of a non-deficient number},
+\emph{Integers} \textbf{23} (2023), A13, pp.~1--3.
+\end{thebibliography}
+\end{document}
